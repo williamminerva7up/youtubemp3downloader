@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube to MP3 Converter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #f9f9f9;
+            color: #333;
+        }
+        header {
+            background-color: #ff5722;
+            color: white;
+            width: 100%;
+            padding: 10px 0;
+            text-align: center;
+            font-size: 1.5em;
+        }
+        .container {
+            margin: 20px;
+            text-align: center;
+        }
+        .input-group {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .input-group input[type="text"] {
+            width: 300px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px 0 0 5px;
+            outline: none;
+        }
+        .input-group button {
+            padding: 10px 20px;
+            border: none;
+            background-color: #ff5722;
+            color: white;
+            font-weight: bold;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            outline: none;
+        }
+        .input-group button:hover {
+            background-color: #e64a19;
+        }
+        footer {
+            margin-top: 40px;
+            font-size: 0.9em;
+        }
+        .donate-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #ff5722;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+        .donate-button:hover {
+            background-color: #e64a19;
+        }
+        .info {
+            margin-top: 20px;
+            font-size: 1em;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        YouTube to MP3 Converter
+    </header>
+
+    <div class="container">
+        <p class="info">
+            This website is ad-free for a smooth user experience. If you find this service helpful, consider donating to support server costs and future improvements.
+        </p>
+
+        <p>Please paste the YouTube video URL below:</p>
+
+        <div class="input-group">
+            <input type="text" id="youtube-url" placeholder="Enter YouTube video URL here">
+            <button onclick="convertToMP3()">Convert</button>
+        </div>
+
+        <div id="status" style="margin-top: 20px; color: green; font-weight: bold;"></div>
+        <button id="download-button" style="display: none; margin-top: 20px; padding: 10px 20px; background-color: #4CAF50; color: white; border: none; border-radius: 5px; cursor: pointer;" onclick="downloadMP3()">Download MP3</button>
+
+        <a href="https://ko-fi.com/q3donation" class="donate-button" target="_blank">Donate</a>
+    </div>
+
+    <footer>
+        &copy; 2025 YouTube to MP3 Converter. All rights reserved.
+    </footer>
+
+    <script>
+        function convertToMP3() {
+            const urlInput = document.getElementById('youtube-url').value;
+            const statusDiv = document.getElementById('status');
+            const downloadButton = document.getElementById('download-button');
+
+            if (!urlInput) {
+                statusDiv.style.color = 'red';
+                statusDiv.textContent = 'Please enter a valid YouTube URL.';
+                downloadButton.style.display = 'none';
+                return;
+            }
+
+            statusDiv.style.color = 'green';
+            statusDiv.textContent = 'Conversion in progress...';
+
+            // Simulate conversion process (replace with actual server-side functionality in a production environment)
+            setTimeout(() => {
+                statusDiv.textContent = 'Conversion completed! Your MP3 is ready to download.';
+                downloadButton.style.display = 'inline-block';
+            }, 3000);
+        }
+
+        function downloadMP3() {
+            const statusDiv = document.getElementById('status');
+            statusDiv.textContent = 'Downloading your MP3...';
+
+            // Simulate download process (replace with actual file link in a production environment)
+            setTimeout(() => {
+                alert('Your MP3 download will start now.');
+                statusDiv.textContent = 'Download completed! Thank you for using our service.';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
